@@ -85,6 +85,78 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH07PE06 Test 3A
+      id: ch07pe06-test-3a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 3A
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 73"
+        input: 5 9
+        expected-output: 343 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 3B
+      id: ch07pe06-test-3b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 3B
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 73"
+        input: 5 6 9
+        expected-output: 39304 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 3C
+      id: ch07pe06-test-3c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 3C
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 73"
+        input: 5 6 4 9
+        expected-output: 19 is prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 3D
+      id: ch07pe06-test-3d
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 3D
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 73"
+        input: 5 6 4 3 2 9
+        expected-output: 361 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 3E
+      id: ch07pe06-test-3e
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 3E
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 73"
+        input: 5 6 4 3 2 1 9
+        expected-output: 722 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 3F
+      id: ch07pe06-test-3f
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 3F
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 73"
+        input: 5 6 4 3 2 1 2 9
+        expected-output: 227 is prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -94,5 +166,11 @@ jobs:
         CH07PE06-TEST-2A_RESULTS: "${{steps.ch07pe06-test-2a.outputs.result}}"
         CH07PE06-TEST-2B_RESULTS: "${{steps.ch07pe06-test-2b.outputs.result}}"
         CH07PE06-TEST-2C_RESULTS: "${{steps.ch07pe06-test-2c.outputs.result}}"
+        CH07PE06-TEST-3A_RESULTS: "${{steps.ch07pe06-test-3a.outputs.result}}"
+        CH07PE06-TEST-3B_RESULTS: "${{steps.ch07pe06-test-3b.outputs.result}}"
+        CH07PE06-TEST-3C_RESULTS: "${{steps.ch07pe06-test-3c.outputs.result}}"
+        CH07PE06-TEST-3D_RESULTS: "${{steps.ch07pe06-test-3d.outputs.result}}"
+        CH07PE06-TEST-3E_RESULTS: "${{steps.ch07pe06-test-3e.outputs.result}}"
+        CH07PE06-TEST-3F_RESULTS: "${{steps.ch07pe06-test-3f.outputs.result}}"
       with:
-        runners: ch07pe06-test-1a,ch07pe06-test-1b,ch07pe06-test-1c,ch07pe06-test-2a,ch07pe06-test-2b,ch07pe06-test-2c
+        runners: ch07pe06-test-1a,ch07pe06-test-1b,ch07pe06-test-1c,ch07pe06-test-2a,ch07pe06-test-2b,ch07pe06-test-2c,ch07pe06-test-3a,ch07pe06-test-3b,ch07pe06-test-3c,ch07pe06-test-3d,ch07pe06-test-3e,ch07pe06-test-3f
