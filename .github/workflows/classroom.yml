@@ -49,11 +49,50 @@ jobs:
         comparison-method: contains
         timeout: 10
         max-score: 2
+    - name: CH07PE06 Test 2A
+      id: ch07pe06-test-2a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 2A
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 92"
+        input: 5 9
+        expected-output: 81 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 2B
+      id: ch07pe06-test-2b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 2B
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 92"
+        input: 5 1 9
+        expected-output: 162 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 2C
+      id: ch07pe06-test-2c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 2C
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 92"
+        input: 5 1 6 9
+        expected-output: 256 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
         CH07PE06-TEST-1A_RESULTS: "${{steps.ch07pe06-test-1a.outputs.result}}"
         CH07PE06-TEST-1B_RESULTS: "${{steps.ch07pe06-test-1b.outputs.result}}"
         CH07PE06-TEST-1C_RESULTS: "${{steps.ch07pe06-test-1c.outputs.result}}"
+        CH07PE06-TEST-2A_RESULTS: "${{steps.ch07pe06-test-2a.outputs.result}}"
+        CH07PE06-TEST-2B_RESULTS: "${{steps.ch07pe06-test-2b.outputs.result}}"
+        CH07PE06-TEST-2C_RESULTS: "${{steps.ch07pe06-test-2c.outputs.result}}"
       with:
-        runners: ch07pe06-test-1a,ch07pe06-test-1b,ch07pe06-test-1c
+        runners: ch07pe06-test-1a,ch07pe06-test-1b,ch07pe06-test-1c,ch07pe06-test-2a,ch07pe06-test-2b,ch07pe06-test-2c
