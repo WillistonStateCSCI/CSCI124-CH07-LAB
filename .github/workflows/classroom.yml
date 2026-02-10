@@ -1,0 +1,59 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CH07PE06 Test 1A
+      id: ch07pe06-test-1a
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 1A
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 31"
+        input: 1 2 9
+        expected-output: 62 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 1B
+      id: ch07pe06-test-1b
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 1B
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 31"
+        input: 1 2 9
+        expected-output: 26 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: CH07PE06 Test 1C
+      id: ch07pe06-test-1c
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: CH07PE06 Test 1C
+        setup-command: g++ CH07PE06.cpp -o test
+        command: "./test 31"
+        input: 1 2 3 2 9
+        expected-output: 676 is not prime.
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        CH07PE06-TEST-1A_RESULTS: "${{steps.ch07pe06-test-1a.outputs.result}}"
+        CH07PE06-TEST-1B_RESULTS: "${{steps.ch07pe06-test-1b.outputs.result}}"
+        CH07PE06-TEST-1C_RESULTS: "${{steps.ch07pe06-test-1c.outputs.result}}"
+      with:
+        runners: ch07pe06-test-1a,ch07pe06-test-1b,ch07pe06-test-1c
